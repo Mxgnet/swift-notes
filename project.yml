@@ -1,0 +1,45 @@
+name: SwiftNotes
+options:
+  bundleIdPrefix: com.swiftnotes
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "16.0"
+
+packages:
+  WhisperKit:
+    url: https://github.com/argmaxinc/WhisperKit.git
+    from: "0.17.0"
+
+targets:
+  SwiftNotes:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - Sources/LocalDictation
+    info:
+      path: Sources/LocalDictation/Info.plist
+      properties:
+        CFBundleDisplayName: Swift Notes
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        UILaunchScreen:
+          UIColorName: ""
+        NSMicrophoneUsageDescription: "Microphone access is needed to record your voice for local transcription. Audio never leaves your device."
+        NSSpeechRecognitionUsageDescription: "Speech recognition is used to transcribe your recordings locally on-device."
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    dependencies:
+      - package: WhisperKit
+        product: WhisperKit
+    settings:
+      base:
+        SWIFT_VERSION: "6.0"
+        ENABLE_PREVIEWS: YES
